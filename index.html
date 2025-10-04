@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Portfolio of Abijith C B, a frontend developer and project manager specialising in Next.js and TypeScript." />
+    <title>Abijith C B | Frontend Developer & Project Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0f172a;
+        --bg-soft: rgba(15, 23, 42, 0.78);
+        --surface: rgba(15, 23, 42, 0.6);
+        --card: rgba(15, 23, 42, 0.5);
+        --accent: #38bdf8;
+        --accent-alt: #22d3ee;
+        --text: #e2e8f0;
+        --text-muted: rgba(226, 232, 240, 0.72);
+        --border: rgba(148, 163, 184, 0.2);
+        --border-strong: rgba(56, 189, 248, 0.25);
+        --shadow: 0 25px 60px rgba(15, 23, 42, 0.55);
+        font-size: 16px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.12), transparent 45%),
+          radial-gradient(circle at 95% 10%, rgba(59, 130, 246, 0.1), transparent 40%),
+          #020617;
+        color: var(--text);
+        line-height: 1.65;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(1120px, 92vw);
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(2, 6, 23, 0.85);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+      }
+
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a {
+        position: relative;
+        padding-bottom: 0.25rem;
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: width 0.25s ease;
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        width: 100%;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        align-items: center;
+        gap: 3rem;
+        padding: 6rem 0 5rem;
+      }
+
+      .hero h1 {
+        margin: 0 0 1.5rem;
+        font-size: clamp(2.6rem, 4vw, 4.1rem);
+        line-height: 1.1;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.15);
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero p {
+        margin: 0 0 2rem;
+        color: var(--text-muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.9rem 1.9rem;
+        border-radius: 999px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(130deg, var(--accent), var(--accent-alt));
+        color: #0f172a;
+        box-shadow: var(--shadow);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border-color: var(--border-strong);
+        color: var(--accent);
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .stat-band {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .stat-card {
+        padding: 1.75rem;
+        border-radius: 1.25rem;
+        border: 1px solid var(--border);
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .stat-card h3 {
+        margin: 0;
+        font-size: 2rem;
+      }
+
+      .stat-card span {
+        display: block;
+        margin-top: 0.75rem;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      section {
+        padding: 4.5rem 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: baseline;
+        gap: 1.25rem;
+        margin-bottom: 2.75rem;
+      }
+
+      .section-heading span {
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: clamp(2rem, 3vw, 3rem);
+      }
+
+      .about-card {
+        padding: 3rem;
+        border-radius: 2rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        display: grid;
+        gap: 1.5rem;
+        color: var(--text-muted);
+      }
+
+      .experience-grid,
+      .skills-grid,
+      .projects-grid {
+        display: grid;
+        gap: 1.75rem;
+      }
+
+      .experience-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .experience-card,
+      .skill-card,
+      .project-card {
+        padding: 2rem;
+        border-radius: 1.6rem;
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.55);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .experience-card::before,
+      .project-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), transparent 70%);
+        pointer-events: none;
+      }
+
+      .experience-card h3,
+      .skill-card h3,
+      .project-card h3 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      .experience-card ul,
+      .skill-card ul {
+        list-style: none;
+        margin: 1.2rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.65rem;
+        color: var(--text-muted);
+      }
+
+      .experience-card .tag,
+      .project-card .tag {
+        margin-bottom: 1rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      .skill-card ul li::before {
+        content: '•';
+        margin-right: 0.6rem;
+        color: var(--accent);
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .project-card p {
+        margin: 1rem 0 1.5rem;
+        color: var(--text-muted);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.14);
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+      }
+
+      .cta-card {
+        margin-top: 4rem;
+        padding: clamp(2.6rem, 5vw, 4rem);
+        border-radius: 2rem;
+        border: 1px solid var(--border-strong);
+        background: linear-gradient(140deg, rgba(56, 189, 248, 0.15), rgba(2, 6, 23, 0.95));
+        display: grid;
+        gap: 1.5rem;
+        text-align: center;
+      }
+
+      .cta-card p {
+        margin: 0;
+        color: var(--text-muted);
+        max-width: 640px;
+        justify-self: center;
+      }
+
+      footer {
+        padding: 3.5rem 0 4rem;
+        border-top: 1px solid var(--border);
+        background: rgba(2, 6, 23, 0.9);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2.5rem;
+      }
+
+      .footer-col h3 {
+        margin: 0 0 1rem;
+        font-size: 0.95rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(226, 232, 240, 0.75);
+      }
+
+      .footer-col p,
+      .footer-col ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.65rem;
+        color: var(--text-muted);
+      }
+
+      .footer-col a {
+        color: var(--text-muted);
+        transition: color 0.2s ease;
+      }
+
+      .footer-col a:hover,
+      .footer-col a:focus-visible {
+        color: var(--accent);
+      }
+
+      .footer-bottom {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.18);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        color: rgba(148, 163, 184, 0.65);
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 900px) {
+        header {
+          position: static;
+        }
+
+        .hero {
+          text-align: center;
+        }
+
+        .hero-actions {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 720px) {
+        header .nav {
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .hero {
+          padding-top: 4.5rem;
+        }
+
+        .about-card {
+          padding: 2.4rem;
+        }
+
+        .cta-card {
+          padding: 2.4rem;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 520px) {
+        :root {
+          font-size: 15px;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .stat-card,
+        .experience-card,
+        .skill-card,
+        .project-card,
+        .about-card {
+          padding: 1.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">Abijith C B</div>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" id="hero">
+        <div>
+          <span class="tag">Frontend Developer · Project Manager</span>
+          <h1>Delivering reliable Next.js products with TypeScript discipline.</h1>
+          <p>
+            Abijith C B blends hands-on engineering with project leadership to keep teams shipping. With 2+ years guiding five
+            production releases at Supportta Solutions Private Limited, he turns complex requirements into accessible, performant
+            interfaces built on Next.js, TypeScript, and Linux-first tooling.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-outline" href="mailto:hello@abijith.dev">Book a Consultation</a>
+          </div>
+          <div class="stat-band" role="list">
+            <article class="stat-card" role="listitem">
+              <h3>2+</h3>
+              <span>Years orchestrating frontend delivery and stakeholder alignment</span>
+            </article>
+            <article class="stat-card" role="listitem">
+              <h3>5</h3>
+              <span>Product launches managed end-to-end across distributed teams</span>
+            </article>
+            <article class="stat-card" role="listitem">
+              <h3>95%</h3>
+              <span>Average sprint commitment met through clear process and coaching</span>
+            </article>
+          </div>
+        </div>
+        <div class="testimonial" aria-label="Project testimonial">
+          <p>
+            “Abijith sets a calm cadence for complex projects. He kept our team aligned, coached new engineers on Next.js best
+            practices, and shipped a polished release on our Linux-based stack.”
+          </p>
+          <span>Priya Menon · Director of Product, Supportta Solutions</span>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-heading">
+          <span>About</span>
+          <h2>Turning product vision into dependable delivery</h2>
+        </div>
+        <div class="about-card">
+          <p>
+            I focus on bridging product strategy with frontend execution. My toolkit centres on Next.js, TypeScript, and modern UI
+            systems, layered with a pragmatic approach to project management. Whether establishing a roadmap or jumping into code, I
+            thrive on keeping momentum visible and sustainable.
+          </p>
+          <p>
+            Working across distributed teams on Linux-first pipelines, I run sprint planning, break down requirements, and ensure QA,
+            analytics, and accessibility are part of the story from day one. Expect clear communication, proactive risk management,
+            and thoughtful documentation.
+          </p>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="section-heading">
+          <span>Experience</span>
+          <h2>Supportta Solutions Private Limited</h2>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card" aria-label="Project Manager & Frontend Lead">
+            <span class="tag">2023 — Present</span>
+            <h3>Project Manager & Frontend Lead</h3>
+            <ul>
+              <li>Directed five concurrent Next.js product initiatives from discovery through launch and handover.</li>
+              <li>Defined sprint cadences, prioritisation frameworks, and delivery roadmaps that kept teams predictable.</li>
+              <li>Owns release checklists covering accessibility, performance budgets, and observability dashboards.</li>
+            </ul>
+          </article>
+          <article class="experience-card" aria-label="Frontend Developer">
+            <span class="tag">2021 — 2023</span>
+            <h3>Frontend Developer</h3>
+            <ul>
+              <li>Built core UI libraries using Next.js, React 18, and TypeScript to accelerate feature delivery.</li>
+              <li>Championed Linux-based developer workflows, containerised environments, and CI automation.</li>
+              <li>Mentored engineers on code review etiquette, testing strategy, and progressive enhancement.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-heading">
+          <span>Capabilities</span>
+          <h2>Technical and leadership toolkit</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card" aria-labelledby="skills-engineering">
+            <h3 id="skills-engineering">Engineering</h3>
+            <ul>
+              <li>Next.js App Router · React 18 · Server Components</li>
+              <li>TypeScript · Zustand · TanStack Query · GraphQL</li>
+              <li>Tailwind CSS · Styled Components · Storybook</li>
+              <li>Testing with Playwright, Jest, and contract suites</li>
+            </ul>
+          </article>
+          <article class="skill-card" aria-labelledby="skills-delivery">
+            <h3 id="skills-delivery">Delivery & DevOps</h3>
+            <ul>
+              <li>Roadmapping, sprint facilitation, and stakeholder comms</li>
+              <li>Linux-first automation · Docker · CI/CD orchestration</li>
+              <li>Monitoring with Grafana · Sentry · custom dashboards</li>
+              <li>Accessibility audits · performance budgets · Web Vitals</li>
+            </ul>
+          </article>
+          <article class="skill-card" aria-labelledby="skills-collab">
+            <h3 id="skills-collab">Collaboration</h3>
+            <ul>
+              <li>Design handoffs, UX prototyping, and product discovery</li>
+              <li>Team coaching, pairing sessions, and knowledge sharing</li>
+              <li>Risk management, dependency mapping, release readiness</li>
+              <li>Documentation playbooks and stakeholder storytelling</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-heading">
+          <span>Projects</span>
+          <h2>Selected launches guided from kickoff to production</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card" aria-labelledby="project-atlas">
+            <span class="tag">Project</span>
+            <h3 id="project-atlas">Atlas Insight Hub</h3>
+            <p>Analytics control centre for CX leaders with role-based dashboards, built on Next.js, TypeScript, and GraphQL APIs.</p>
+            <div class="pill-row">
+              <span class="pill">Next.js</span>
+              <span class="pill">TypeScript</span>
+              <span class="pill">GraphQL</span>
+              <span class="pill">Linux CI</span>
+            </div>
+          </article>
+          <article class="project-card" aria-labelledby="project-relay">
+            <span class="tag">Project</span>
+            <h3 id="project-relay">Relay Support Console</h3>
+            <p>Customer support workspace refactor with keyboard-first navigation, custom theming, and analytics instrumentation.</p>
+            <div class="pill-row">
+              <span class="pill">Next.js</span>
+              <span class="pill">TanStack Query</span>
+              <span class="pill">Playwright</span>
+            </div>
+          </article>
+          <article class="project-card" aria-labelledby="project-pulse">
+            <span class="tag">Project</span>
+            <h3 id="project-pulse">Pulse Experiment Suite</h3>
+            <p>Experimentation platform enabling feature flags, A/B testing, and telemetry via reusable TypeScript SDKs.</p>
+            <div class="pill-row">
+              <span class="pill">TypeScript</span>
+              <span class="pill">Feature Flags</span>
+              <span class="pill">Vercel Edge</span>
+            </div>
+          </article>
+          <article class="project-card" aria-labelledby="project-beacon">
+            <span class="tag">Project</span>
+            <h3 id="project-beacon">Beacon Field Apps</h3>
+            <p>Offline-ready PWA for field technicians featuring device-aware sync strategies and Linux-powered deployment.</p>
+            <div class="pill-row">
+              <span class="pill">PWA</span>
+              <span class="pill">App Router</span>
+              <span class="pill">Service Workers</span>
+            </div>
+          </article>
+          <article class="project-card" aria-labelledby="project-signal">
+            <span class="tag">Project</span>
+            <h3 id="project-signal">Signal Intelligence Desk</h3>
+            <p>Executive dashboard orchestrating KPIs, release gates, and team workflows with automated reporting.</p>
+            <div class="pill-row">
+              <span class="pill">Next.js</span>
+              <span class="pill">Observability</span>
+              <span class="pill">Stakeholder Ops</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-card">
+          <h3>Need leadership that codes?</h3>
+          <p>
+            I help product teams move from planning to production with confidence—balancing technical depth with the process needed to
+            keep everyone aligned.
+          </p>
+          <div class="hero-actions" style="justify-content: center">
+            <a class="btn btn-primary" href="mailto:hello@abijith.dev">Start a project</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-heading">
+          <span>Contact</span>
+          <h2>Let's build the next release</h2>
+        </div>
+        <div class="about-card" style="text-align: center">
+          <p>
+            Ready to explore a handoff, audit, or continuous engagement? Email me at
+            <a href="mailto:hello@abijith.dev">hello@abijith.dev</a> or connect on LinkedIn. I'm open to fractional leadership,
+            advisory roles, or focused delivery engagements.
+          </p>
+          <div class="hero-actions" style="justify-content: center">
+            <a class="btn btn-primary" href="mailto:hello@abijith.dev">Say Hello</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3>Profile</h3>
+            <p>
+              Abijith C B · Frontend developer and project manager guiding Next.js & TypeScript teams across five launches in two
+              years.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <ul>
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Expertise</h3>
+            <ul>
+              <li>Next.js · TypeScript</li>
+              <li>Project Management</li>
+              <li>Linux Automation</li>
+              <li>Team Coaching</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Connect</h3>
+            <ul>
+              <li><a href="mailto:hello@abijith.dev">hello@abijith.dev</a></li>
+              <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Abijith C B. All rights reserved.</span>
+          <span>Built on a Next.js mindset with TypeScript precision.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
